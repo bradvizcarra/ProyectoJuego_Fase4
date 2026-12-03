@@ -19,11 +19,12 @@ python game_logic.py (validación de la jugada y fin de la partida)
 ## Estructura del repositorio
 
 | Archivo | Qué hace | Estado |
-| `juego.py` | Menú que se repite hasta «Salir» (parte de DF1). La opción «Jugar» por ahora solo muestra un mensaje. | Terminado |
-| `game_logic.py` | Validación de la jugada (DF2) y fin de la partida (DF3) | Terminado |
-| `server.py` | Comentario con lo que hará el servidor (Jugador 1) | Pendiente |
-| `client.py` | Comentario con lo que hará el cliente (Jugador 2) | Pendiente |
-| `diseno/` | Diagramas `.rap` de la Fase 2 | Subido |
+|---|---|---|
+| `juego.py` | Menú que se repite hasta «Salir». | Terminado |
+| `game_logic.py` | Validación de jugadas y fin de partida. | Terminado |
+| `server.py` | Funcionalidad del servidor (Jugador 1). | Pendiente |
+| `client.py` | Funcionalidad del cliente (Jugador 2). | Pendiente |
+| `diseno/` | Diagramas `.rap` de la Fase 2. | Subido |
 
 ## Funciones
 
