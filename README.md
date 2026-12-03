@@ -28,31 +28,34 @@ python game_logic.py (validación de la jugada y fin de la partida)
 
 ## Funciones
 
-El tablero se guarda en un diccionario con las claves 1 a 9 (una casilla vacía guarda su número y una ocupada guarda `"X"` o `"O"`).
+El tablero se guarda en un diccionario con las claves del 1 al 9. Una casilla vacía guarda su número y una casilla ocupada guarda `"X"` o `"O"`.
 
 | Función | Archivo | Recibe | Devuelve | Diagrama de la Fase 2 |
-| `crear_tablero()` | `game_logic.py` | nada | diccionario con las casillas 1 a 9 | DF1 (inicializar el tablero) |
-| `validar_jugada(jugada, tablero)` | `game_logic.py` | texto de la jugada, tablero | `(True, casilla)` o `(False, mensaje)` | DF2 |
-| `actualizar_tablero(tablero, casilla, ficha)` | `game_logic.py` | tablero, casilla, ficha | el tablero actualizado | DF1 (colocar la ficha) |
-| `decidir_fin(tablero, jugadas)` | `game_logic.py` | tablero, número de jugadas | 1 (gana J1), 2 (gana J2), 3 (empate) o 0 (continúa) | DF3 |
-| `mostrar_tablero(tablero)` | `juego.py` | tablero | nada (imprime) | DF1 (Output del tablero) |
-| `jugar_partida_local()` | `juego.py` | nada | nada | DF1 (Loop de partida) |
-| `main()` | `juego.py` | nada | nada | DF1 (Loop del menú) |
-| `tablero_a_texto(tablero)` | `server.py` | tablero | texto de 9 caracteres | Diagrama de arquitectura |
-| `texto_resultado(fin)` | `server.py` | valor de `decidir_fin` | mensaje final (vacío si continúa) | DF3 |
-| `enviar_estado(conexion, tablero, turno, fin, aviso)` | `server.py` | conexión, estado de la partida, aviso | nada (envía al cliente) | Diagrama de arquitectura |
-| `recibir_linea(conexion)` | `server.py` y `client.py` | conexión | una línea de texto (`""` si se desconectó) | Diagrama de arquitectura |
-| `pedir_jugada_local(tablero)` | `server.py` | tablero | casilla válida del Jugador 1 | DF2 |
-| `recibir_jugada_del_cliente(conexion, tablero, turno)` | `server.py` | conexión, tablero, turno | casilla válida del Jugador 2 (0 si se desconectó) | DF2 |
-| `texto_a_tablero(texto)` | `client.py` | texto de 9 caracteres | diccionario del tablero | Diagrama de arquitectura |
+|---|---|---|---|---|
+| `crear_tablero()` | `game_logic.py` | Nada | Diccionario con las casillas del 1 al 9 | DF1 (inicializar el tablero) |
+| `validar_jugada(jugada, tablero)` | `game_logic.py` | Texto de la jugada y tablero | `(True, casilla)` o `(False, mensaje)` | DF2 |
+| `actualizar_tablero(tablero, casilla, ficha)` | `game_logic.py` | Tablero, casilla y ficha | Tablero actualizado | DF1 (colocar la ficha) |
+| `decidir_fin(tablero, jugadas)` | `game_logic.py` | Tablero y número de jugadas | 1 (gana J1), 2 (gana J2), 3 (empate) o 0 (continúa) | DF3 |
+| `mostrar_tablero(tablero)` | `juego.py` | Tablero | Nada (imprime el tablero) | DF1 (salida del tablero) |
+| `jugar_partida_local()` | `juego.py` | Nada | Nada | DF1 (bucle de partida) |
+| `main()` | `juego.py` | Nada | Nada | DF1 (bucle del menú) |
+| `tablero_a_texto(tablero)` | `server.py` | Tablero | Texto de 9 caracteres | Diagramas de arquitectura |
+| `texto_resultado(fin)` | `server.py` | Valor de `decidir_fin` | Mensaje final (vacío si continúa) | DF3 |
+| `enviar_estado(conexion, tablero, turno, fin, aviso)` | `server.py` | Conexión, estado de la partida y aviso | Nada (envía información al cliente) | Diagramas de arquitectura |
+| `recibir_linea(conexion)` | `server.py` y `client.py` | Conexión | Una línea de texto (`""` si se desconectó) | Diagramas de arquitectura |
+| `pedir_jugada_local(tablero)` | `server.py` | Tablero | Casilla válida del Jugador 1 | DF2 |
+| `recibir_jugada_del_cliente(conexion, tablero, turno)` | `server.py` | Conexión, tablero y turno | Casilla válida del Jugador 2 (0 si se desconectó) | DF2 |
+| `texto_a_tablero(texto)` | `client.py` | Texto de 9 caracteres | Diccionario del tablero | Diagramas de arquitectura |
 
-`server.py` procesa las jugadas con `validar_jugada`, `actualizar_tablero` y `decidir_fin` de `game_logic.py`; no repite la lógica del juego.
+`server.py` procesa las jugadas utilizando las funciones `validar_jugada`, `actualizar_tablero` y `decidir_fin` de `game_logic.py`. De esta manera, no repite la lógica del juego.
 
 ## Mensajes entre el cliente y el servidor (socket TCP)
 
 | Mensaje | Origen → Destino | Contenido | Cuándo se envía |
-| Jugada | Cliente → Servidor | una línea con lo que escribió el Jugador 2 | En el turno del Jugador 2 |
-| Estado | Servidor → Cliente | línea 1: 9 casillas + turno + fin; línea 2: aviso (error o resultado) | Al empezar y después de cada jugada o error |
+|---|---|---|---|
+| Jugada | Cliente → Servidor | Una línea con lo que escribió el Jugador 2 | Durante el turno del Jugador 2 |
+| Estado | Servidor → Cliente | Línea 1: 9 casillas + turno + fin. Línea 2: aviso (error o resultado) | Al iniciar y después de cada jugada o error |
+
 
 ## Cambios desde la Fase 3
 
@@ -76,11 +79,13 @@ Declaramos que el código de este repositorio fue escrito por los integrantes de
 
 ## Créditos
 
-| Recurso (código, librería, imagen…) | Autor o fuente | Dónde se usa | Licencia |
-| Biblioteca estándar de Python (`socket`) | Python Software Foundation | `server.py`, `client.py` | PSF License |
+| Recurso (código, librería, imagen, etc.) | Autor o fuente | Dónde se usa | Licencia |
+|---|---|---|---|
+| Biblioteca estándar de Python (`socket`) | Fundación de Software Python | `server.py`, `client.py` | Licencia PSF |
 | Código de terceros | Ninguno | — | — |
 
-### Uso de IA
+## Uso de IA
 
 | Herramienta | Para qué la usamos | Qué revisamos o cambiamos nosotros |
-| Claude | Se utilizo para verificar los códigos, que se ejecuten correctamente y que el resultado sea el esperado | Revisamos que las salidas del juego sean las indicadas y que no haya algun error en el codigo, que la partida se ejecute correctamente sin alguna dificultad |
+|---|---|---|
+| Claudio | Se utiliza para verificar los códigos, comprobar que se ejecuten correctamente y que los resultados sean los esperados. | Revisamos que las salidas del juego sean las indicadas, que no existan errores en el código y que la partida se ejecute correctamente. |
